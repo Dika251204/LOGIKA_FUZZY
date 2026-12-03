@@ -1,10 +1,10 @@
-"""Program Evaluasi Batch Dataset — Praktikum 12.
+﻿"""Program Evaluasi Batch Dataset â€” Praktikum 12.
 
 Nama : Dika Rizki Ananda
 NIM  : 240306023
 
 Deskripsi:
-Program ini membaca dataset pengujian pada `Modul-3/data/test_cases.csv`,
+Program ini membaca dataset pengujian pada `MODUL_3/data/test_cases.csv`,
 menjalankan prediksi Fuzzy Inference System (FIS) tipe Mamdani untuk setiap
 baris, memisahkan data sampel jurnal yang memiliki nilai aktual valid dari
 skenario uji sistem tanpa nilai aktual, menghitung MAE dan RMSE hanya pada data
@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 import pandas as pd
 
-# Pastikan folder Modul-3 berada di sys.path agar impor `src.fuzzy_engine` berjalan
+# Pastikan folder MODUL_3 berada di sys.path agar impor `src.fuzzy_engine` berjalan
 BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
@@ -200,8 +200,8 @@ def save_evaluation_chart(
     ax2.grid(axis="y", linestyle=":", alpha=0.6)
     ax2.legend(
         handles=[
-            Patch(facecolor="#54a24b", label="Sampel Jurnal (J01–J04)"),
-            Patch(facecolor="#72b7b2", label="Skenario Uji Sistem (U01–U12)"),
+            Patch(facecolor="#54a24b", label="Sampel Jurnal (J01â€“J04)"),
+            Patch(facecolor="#72b7b2", label="Skenario Uji Sistem (U01â€“U12)"),
         ],
         loc="upper left",
         fontsize=8.5,
@@ -236,17 +236,17 @@ def save_markdown_summary(
     n_uji = n_total - n_jurnal
 
     lines = [
-        "# Ringkasan Evaluasi Batch — Praktikum 12",
+        "# Ringkasan Evaluasi Batch â€” Praktikum 12",
         "",
         "**Nama:** Dika Rizki Ananda  ",
         "**NIM:** 240306023  ",
         "",
         "## 1. Sumber Data dan Pemisahan Skenario",
         f"- Total baris dataset (`test_cases.csv`): **{n_total} baris**.",
-        f"- **Data Sampel Jurnal (`sampel_jurnal`):** **{n_jurnal} baris** (`J01`–`J04`), "
+        f"- **Data Sampel Jurnal (`sampel_jurnal`):** **{n_jurnal} baris** (`J01`â€“`J04`), "
         "diambil langsung dari Tabel 2 dan Tabel 6 jurnal Sahulata dkk. (2020) yang memuat "
         "nilai produksi aktual pabrik dan nilai prediksi MATLAB jurnal.",
-        f"- **Skenario Pengujian Sistem (`skenario_uji_sistem`):** **{n_uji} baris** (`U01`–`U12`), "
+        f"- **Skenario Pengujian Sistem (`skenario_uji_sistem`):** **{n_uji} baris** (`U01`â€“`U12`), "
         "berisi uji batas semesta, puncak 9 aturan, dan titik transisi **tanpa nilai aktual pabrik**.",
         "",
         "## 2. Hasil Evaluasi Akurasi (Hanya pada 4 Sampel Jurnal dengan Nilai Aktual Valid)",
@@ -273,9 +273,9 @@ def save_markdown_summary(
         [
             "",
             "## 4. Keterbatasan Dataset",
-            "1. Artikel jurnal menyebut 75 data random (Juni–Agustus 2018), tetapi **71 baris (No. 3–73) tidak dicetak** dalam jurnal sehingga tidak tersedia secara lengkap.",
+            "1. Artikel jurnal menyebut 75 data random (Juniâ€“Agustus 2018), tetapi **71 baris (No. 3â€“73) tidak dicetak** dalam jurnal sehingga tidak tersedia secara lengkap.",
             "2. Oleh karena itu, MAE dan RMSE pada evaluasi ini **hanya dihitung pada 4 baris sampel jurnal** (`n = 4`), bukan mewakili keseluruhan 75 baris data.",
-            "3. Untuk 12 skenario pengujian tambahan (`U01`–`U12`), nilai produksi aktual sengaja dikosongkan agar tidak mengarang data fiktif; skenario tersebut dipakai untuk memverifikasi perilaku aturan aktif dan rentang output `[190, 260]`.",
+            "3. Untuk 12 skenario pengujian tambahan (`U01`â€“`U12`), nilai produksi aktual sengaja dikosongkan agar tidak mengarang data fiktif; skenario tersebut dipakai untuk memverifikasi perilaku aturan aktif dan rentang output `[190, 260]`.",
         ]
     )
 
@@ -326,3 +326,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

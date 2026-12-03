@@ -1,4 +1,4 @@
-"""Aplikasi Web Streamlit — ROTI SMART: Fuzzy Production System.
+﻿"""Aplikasi Web Streamlit â€” ROTI SMART: Fuzzy Production System.
 
 Nama : Dika Rizki Ananda
 NIM  : 240306023
@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-# Pastikan folder induk (`Modul-3/` atau folder paket final) ada di sys.path
+# Pastikan folder induk (`MODUL_3/` atau folder paket final) ada di sys.path
 # agar impor `src.fuzzy_engine` berjalan di semua cara pemanggilan Streamlit.
 APP_ROOT = Path(__file__).resolve().parent.parent
 if str(APP_ROOT) not in sys.path:
@@ -307,7 +307,7 @@ def plot_membership_variable(
 
     ax.set_title(title, fontsize=10.5, fontweight="bold", pad=8)
     ax.set_xlabel(xlabel, fontsize=9)
-    ax.set_ylabel("Derajat Keanggotaan (μ)", fontsize=9)
+    ax.set_ylabel("Derajat Keanggotaan (Î¼)", fontsize=9)
     ax.set_xlim(x_min, x_max)
     ax.set_ylim(-0.05, 1.08)
 
@@ -350,7 +350,7 @@ def plot_aggregated_output(
     z_min, z_max = UNIVERSE_PRODUKSI
     ax.set_title("Agregasi (Max) dan Defuzzifikasi Centroid", fontsize=11, fontweight="bold", pad=8)
     ax.set_xlabel("Jumlah Produksi Roti (z)", fontsize=9.5)
-    ax.set_ylabel("Derajat Keanggotaan (μ)", fontsize=9.5)
+    ax.set_ylabel("Derajat Keanggotaan (Î¼)", fontsize=9.5)
     ax.set_xlim(z_min, z_max)
     ax.set_ylim(-0.05, 1.08)
 
@@ -367,7 +367,7 @@ def plot_aggregated_output(
 def build_fuzzification_table(mf_dict: Dict[str, float]) -> pd.DataFrame:
     """Mengubah hasil fuzzifikasi menjadi tabel yang mudah dibaca."""
     rows = [
-        {"Himpunan Fuzzy": label.capitalize(), "Derajat Keanggotaan (μ)": round(val, 6)}
+        {"Himpunan Fuzzy": label.capitalize(), "Derajat Keanggotaan (Î¼)": round(val, 6)}
         for label, val in mf_dict.items()
     ]
     return pd.DataFrame(rows)
@@ -388,9 +388,9 @@ def build_rules_dataframe(rule_results: List[Dict[str, object]]) -> pd.DataFrame
                     f"IF Permintaan {req_label} AND Persediaan {inv_label} "
                     f"THEN Produksi {out_label}"
                 ),
-                "μ Permintaan": round(float(item["mu_permintaan"]), 6),
-                "μ Persediaan": round(float(item["mu_persediaan"]), 6),
-                "α-Predikat (min)": round(alpha, 6),
+                "Î¼ Permintaan": round(float(item["mu_permintaan"]), 6),
+                "Î¼ Persediaan": round(float(item["mu_persediaan"]), 6),
+                "Î±-Predikat (min)": round(alpha, 6),
                 "Status": "Aktif" if alpha > 0.0 else "Tidak Aktif",
             }
         )
@@ -479,13 +479,13 @@ def render_app_header(page_name: str) -> None:
             <div class="roti-brand-wrap">
                 <div class="roti-logo-box">{logo_svg}</div>
                 <div>
-                    <h1 class="roti-title">ROTI SMART — Fuzzy Production System</h1>
+                    <h1 class="roti-title">ROTI SMART â€” Fuzzy Production System</h1>
                     <p class="roti-subtitle">
-                        Halaman: <strong>{page_name}</strong> · Sistem Penentuan Jumlah Produksi Roti Berbasis Logika Fuzzy Mamdani
+                        Halaman: <strong>{page_name}</strong> Â· Sistem Penentuan Jumlah Produksi Roti Berbasis Logika Fuzzy Mamdani
                     </p>
                 </div>
             </div>
-            <div class="roti-badge">FIS Mamdani · Centroid Δz = {CENTROID_STEP:g}</div>
+            <div class="roti-badge">FIS Mamdani Â· Centroid Î”z = {CENTROID_STEP:g}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -497,8 +497,8 @@ def render_summary_cards(bundle: Optional[Dict[str, object]]) -> None:
     col1, col2, col3, col4 = st.columns(4)
 
     if bundle is None:
-        req_text, req_meta = "—", "Rentang valid: 98 – 165"
-        inv_text, inv_meta = "—", "Rentang valid: 60 – 90"
+        req_text, req_meta = "â€”", "Rentang valid: 98 â€“ 165"
+        inv_text, inv_meta = "â€”", "Rentang valid: 60 â€“ 90"
         prod_text, prod_meta = "Belum dihitung", "Tekan tombol prediksi"
         rule_text, rule_meta = "0 / 9", "Menunggu input pengguna"
     else:
@@ -644,14 +644,14 @@ def render_prediction_results(permintaan: float, persediaan: float) -> Dict[str,
             )
 
     with res_col2:
-        with st.expander("2. Aturan Fuzzy Aktif & Nilai α-Predikat (AND = min)", expanded=True):
+        with st.expander("2. Aturan Fuzzy Aktif & Nilai Î±-Predikat (AND = min)", expanded=True):
             st.write(
-                f"Terdapat **{len(active_df)} dari 9 aturan** yang aktif (`α-predikat > 0`):"
+                f"Terdapat **{len(active_df)} dari 9 aturan** yang aktif (`Î±-predikat > 0`):"
             )
             for _, row in active_df.iterrows():
                 st.markdown(
-                    f"- **{row['Aturan']}** — `{row['Kondisi IF-AND-THEN']}`  \n"
-                    f"  `α = min({row['μ Permintaan']:.4f}, {row['μ Persediaan']:.4f}) = {row['α-Predikat (min)']:.4f}`"
+                    f"- **{row['Aturan']}** â€” `{row['Kondisi IF-AND-THEN']}`  \n"
+                    f"  `Î± = min({row['Î¼ Permintaan']:.4f}, {row['Î¼ Persediaan']:.4f}) = {row['Î±-Predikat (min)']:.4f}`"
                 )
 
     # Area Visualisasi: Agregasi, Centroid, dan Fungsi Keanggotaan
@@ -661,9 +661,9 @@ def render_prediction_results(permintaan: float, persediaan: float) -> Dict[str,
     )
     with st.expander("3. Grafik Agregasi (max) dan Titik Centroid", expanded=True):
         st.write(
-            f"Kurva output dipotong setinggi `α-predikat` (implikasi `min`), lalu digabungkan "
+            f"Kurva output dipotong setinggi `Î±-predikat` (implikasi `min`), lalu digabungkan "
             f"dengan operator `max`. Defuzzifikasi **Centroid** pada semesta "
-            f"`[{UNIVERSE_PRODUKSI[0]:g}, {UNIVERSE_PRODUKSI[1]:g}]` (`Δz = {CENTROID_STEP:g}`, "
+            f"`[{UNIVERSE_PRODUKSI[0]:g}, {UNIVERSE_PRODUKSI[1]:g}]` (`Î”z = {CENTROID_STEP:g}`, "
             f"{len(z_points)} titik) menghasilkan **`{hasil_crisp:.4f}`**."
         )
         fig_agg = plot_aggregated_output(z_points, aggregated_mf, hasil_crisp)
@@ -691,7 +691,7 @@ def render_input_form(form_key: str) -> Tuple[bool, float, float]:
         col_in1, col_in2 = st.columns(2)
         with col_in1:
             permintaan = st.number_input(
-                "Jumlah Permintaan Roti (98 – 165)",
+                "Jumlah Permintaan Roti (98 â€“ 165)",
                 value=default_req,
                 step=1.0,
                 format="%.2f",
@@ -699,7 +699,7 @@ def render_input_form(form_key: str) -> Tuple[bool, float, float]:
             )
         with col_in2:
             persediaan = st.number_input(
-                "Jumlah Persediaan Roti (60 – 90)",
+                "Jumlah Persediaan Roti (60 â€“ 90)",
                 value=default_inv,
                 step=1.0,
                 format="%.2f",
@@ -748,8 +748,8 @@ def render_dashboard_page() -> None:
         )
     else:
         st.markdown(
-            '<div class="panel-note">Masukkan nilai <strong>Permintaan Roti</strong> (<code>98 – 165</code>) '
-            'dan <strong>Persediaan Roti</strong> (<code>60 – 90</code>), lalu klik '
+            '<div class="panel-note">Masukkan nilai <strong>Permintaan Roti</strong> (<code>98 â€“ 165</code>) '
+            'dan <strong>Persediaan Roti</strong> (<code>60 â€“ 90</code>), lalu klik '
             '<strong>Prediksi Jumlah Produksi</strong> untuk melihat hasil inferensi Mamdani.</div>',
             unsafe_allow_html=True,
         )
@@ -871,8 +871,8 @@ def render_history_page() -> None:
     df_display = pd.DataFrame(rows)
     st.dataframe(df_display, hide_index=True, width="stretch")
     st.caption(
-        "Catatan: Hanya 4 baris sampel jurnal (J01–J04) yang memiliki nilai produksi aktual. "
-        "12 baris skenario uji sistem (U01–U12) tidak memiliki nilai aktual pabrik."
+        "Catatan: Hanya 4 baris sampel jurnal (J01â€“J04) yang memiliki nilai produksi aktual. "
+        "12 baris skenario uji sistem (U01â€“U12) tidak memiliki nilai aktual pabrik."
     )
 
 
@@ -883,21 +883,21 @@ def render_about_page() -> None:
         st.markdown('<div class="section-title">Spesifikasi Sistem</div>', unsafe_allow_html=True)
         st.markdown(
             """
-            - **Nama Aplikasi:** ROTI SMART — Fuzzy Production System
+            - **Nama Aplikasi:** ROTI SMART â€” Fuzzy Production System
             - **Penyusun:** Dika Rizki Ananda (`240306023`)
-            - **Metode:** Fuzzy Inference System (FIS) Tipe Mamdani (`max–min`)
+            - **Metode:** Fuzzy Inference System (FIS) Tipe Mamdani (`maxâ€“min`)
             - **Implementasi:** Python murni (`src/fuzzy_engine.py`, tanpa `scikit-fuzzy`)
             - **Operator `AND` & Implikasi:** `min`
-            - **Agregasi & Defuzzifikasi:** `max` dan `centroid` (`Δz = 0.1`, 701 titik)
+            - **Agregasi & Defuzzifikasi:** `max` dan `centroid` (`Î”z = 0.1`, 701 titik)
             """
         )
     with col2:
         st.markdown('<div class="section-title">Variabel & Referensi Jurnal</div>', unsafe_allow_html=True)
         st.markdown(
             """
-            - **Input 1 — Permintaan ($x$):** `[98, 165]` (`sedikit`, `sedang`, `banyak`)
-            - **Input 2 — Persediaan ($y$):** `[60, 90]` (`sedikit`, `sedang`, `banyak`)
-            - **Output — Produksi ($z$):** `[190, 260]` (`sedikit`, `sedang`, `banyak`)
+            - **Input 1 â€” Permintaan ($x$):** `[98, 165]` (`sedikit`, `sedang`, `banyak`)
+            - **Input 2 â€” Persediaan ($y$):** `[60, 90]` (`sedikit`, `sedang`, `banyak`)
+            - **Output â€” Produksi ($z$):** `[190, 260]` (`sedikit`, `sedang`, `banyak`)
             - **Referensi:** Sahulata, Wattimanela, & Noya Van Delsen (2020), *BAREKENG* Vol. 14 No. 1.
             - **Penyesuaian Jurnal:** Penyebut Persediaan `sedang` pada Persamaan (6) disesuaikan dari
               `88 - 89` menjadi `88 - 79`, dan `237 << 259` pada Persamaan (10) dibaca `237 < z < 259`.
@@ -911,8 +911,8 @@ def render_about_page() -> None:
 def main() -> None:
     """Titik masuk utama aplikasi web Streamlit."""
     st.set_page_config(
-        page_title="ROTI SMART — Fuzzy Production System",
-        page_icon="🍞",
+        page_title="ROTI SMART â€” Fuzzy Production System",
+        page_icon="ðŸž",
         layout="wide",
         initial_sidebar_state="expanded",
     )
@@ -925,7 +925,7 @@ def main() -> None:
 
     with st.sidebar:
         st.markdown("### ROTI SMART")
-        st.caption("Fuzzy Production System · Modul 3")
+        st.caption("Fuzzy Production System Â· Modul 3")
         selected_page = st.radio(
             "Navigasi Dashboard",
             options=MENU_ITEMS,
@@ -935,11 +935,11 @@ def main() -> None:
             f"""
             <div class="sidebar-info-box">
                 <strong>Parameter Aktif</strong><br/>
-                • Permintaan: <code>98 – 165</code><br/>
-                • Persediaan: <code>60 – 90</code><br/>
-                • Produksi: <code>190 – 260</code><br/>
-                • Metode: <code>Mamdani (min-max)</code><br/>
-                • Defuzzifikasi: <code>Centroid (Δz={CENTROID_STEP:g})</code><br/><br/>
+                â€¢ Permintaan: <code>98 â€“ 165</code><br/>
+                â€¢ Persediaan: <code>60 â€“ 90</code><br/>
+                â€¢ Produksi: <code>190 â€“ 260</code><br/>
+                â€¢ Metode: <code>Mamdani (min-max)</code><br/>
+                â€¢ Defuzzifikasi: <code>Centroid (Î”z={CENTROID_STEP:g})</code><br/><br/>
                 <strong>Penyusun:</strong><br/>
                 Dika Rizki Ananda (<code>240306023</code>)
             </div>
@@ -963,3 +963,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

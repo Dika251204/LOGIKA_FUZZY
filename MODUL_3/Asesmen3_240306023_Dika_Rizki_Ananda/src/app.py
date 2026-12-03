@@ -1,4 +1,4 @@
-"""Aplikasi Web Streamlit — Sistem Penentuan Jumlah Produksi Roti Berbasis Logika Fuzzy.
+﻿"""Aplikasi Web Streamlit â€” Sistem Penentuan Jumlah Produksi Roti Berbasis Logika Fuzzy.
 
 Nama : Dika Rizki Ananda
 NIM  : 240306023
@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-# Pastikan folder induk (`Modul-3/` atau folder paket final) ada di sys.path
+# Pastikan folder induk (`MODUL_3/` atau folder paket final) ada di sys.path
 # agar impor `src.fuzzy_engine` berjalan di semua cara pemanggilan Streamlit.
 APP_ROOT = Path(__file__).resolve().parent.parent
 if str(APP_ROOT) not in sys.path:
@@ -127,7 +127,7 @@ def plot_membership_variable(
 
     ax.set_title(title, fontsize=12, fontweight="bold", color=TEXT, pad=10)
     ax.set_xlabel(xlabel, color=MUTED)
-    ax.set_ylabel("Derajat Keanggotaan (μ)", color=MUTED)
+    ax.set_ylabel("Derajat Keanggotaan (Î¼)", color=MUTED)
     ax.set_xlim(x_min, x_max)
     ax.set_ylim(-0.05, 1.08)
     style_axes(ax)
@@ -163,7 +163,7 @@ def plot_aggregated_output(
     z_min, z_max = UNIVERSE_PRODUKSI
     ax.set_title("Agregasi (Max) dan Defuzzifikasi Centroid", fontsize=12, fontweight="bold", color=TEXT, pad=10)
     ax.set_xlabel("Jumlah Produksi Roti (z)", color=MUTED)
-    ax.set_ylabel("Derajat Keanggotaan (μ)", color=MUTED)
+    ax.set_ylabel("Derajat Keanggotaan (Î¼)", color=MUTED)
     ax.set_xlim(z_min, z_max)
     ax.set_ylim(-0.05, 1.08)
     style_axes(ax)
@@ -175,7 +175,7 @@ def plot_aggregated_output(
 def build_fuzzification_table(mf_dict: Dict[str, float]) -> pd.DataFrame:
     """Mengubah hasil fuzzifikasi menjadi tabel yang mudah dibaca."""
     rows = [
-        {"Himpunan Fuzzy": label.capitalize(), "Derajat Keanggotaan (μ)": round(val, 6)}
+        {"Himpunan Fuzzy": label.capitalize(), "Derajat Keanggotaan (Î¼)": round(val, 6)}
         for label, val in mf_dict.items()
     ]
     return pd.DataFrame(rows)
@@ -196,9 +196,9 @@ def build_rules_dataframe(rule_results: List[Dict[str, object]]) -> pd.DataFrame
                     f"IF Permintaan {req_label} AND Persediaan {inv_label} "
                     f"THEN Produksi {out_label}"
                 ),
-                "μ Permintaan": round(float(item["mu_permintaan"]), 6),
-                "μ Persediaan": round(float(item["mu_persediaan"]), 6),
-                "α-Predikat (min)": round(alpha, 6),
+                "Î¼ Permintaan": round(float(item["mu_permintaan"]), 6),
+                "Î¼ Persediaan": round(float(item["mu_persediaan"]), 6),
+                "Î±-Predikat (min)": round(alpha, 6),
                 "Status": "Aktif" if alpha > 0.0 else "Tidak Aktif",
             }
         )
@@ -238,7 +238,7 @@ def render_prediction_results(permintaan: float, persediaan: float) -> None:
     active_df = rules_df[rules_df["Status"] == "Aktif"]
 
     # Ringkasan hasil prediksi utama
-    st.markdown("### 📊 Hasil Prediksi")
+    st.markdown("### ðŸ“Š Hasil Prediksi")
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         render_card("Permintaan Roti", f"{valid_permintaan:g}")
@@ -253,10 +253,10 @@ def render_prediction_results(permintaan: float, persediaan: float) -> None:
         f"Dengan **Permintaan = {valid_permintaan:g}** dan **Persediaan = {valid_persediaan:g}**, "
         f"sistem merekomendasikan produksi sebanyak **{hasil_bulat} unit** "
         f"(nilai crisp Centroid: `{hasil_crisp:.4f}`).",
-        icon="✅",
+        icon="âœ…",
     )
 
-    st.markdown("### 🔍 Proses Fuzzy Mamdani")
+    st.markdown("### ðŸ” Proses Fuzzy Mamdani")
     tab_fuzz, tab_rules, tab_defuzz, tab_chart = st.tabs(
         ["1. Fuzzifikasi", "2. Aturan Aktif", "3. Defuzzifikasi", "4. Fungsi Keanggotaan"]
     )
@@ -278,7 +278,7 @@ def render_prediction_results(permintaan: float, persediaan: float) -> None:
                     hide_index=True,
                     width="stretch",
                     column_config={
-                        "Derajat Keanggotaan (μ)": st.column_config.ProgressColumn(
+                        "Derajat Keanggotaan (Î¼)": st.column_config.ProgressColumn(
                             min_value=0.0, max_value=1.0, format="%.6f"
                         )
                     },
@@ -287,24 +287,24 @@ def render_prediction_results(permintaan: float, persediaan: float) -> None:
     with tab_rules:
         st.write(
             f"Dari 9 aturan Mamdani, terdapat **{len(active_df)} aturan aktif** "
-            "(memiliki nilai `α-predikat > 0`) yang memengaruhi hasil prediksi (`AND = min`):"
+            "(memiliki nilai `Î±-predikat > 0`) yang memengaruhi hasil prediksi (`AND = min`):"
         )
         for _, row in active_df.iterrows():
             with st.container(border=True):
                 st.markdown(
-                    f"**{row['Aturan']}** · {row['Kondisi IF-AND-THEN']}  \n"
-                    f"`α = min({row['μ Permintaan']:.4f}, {row['μ Persediaan']:.4f}) = {row['α-Predikat (min)']:.4f}`"
+                    f"**{row['Aturan']}** Â· {row['Kondisi IF-AND-THEN']}  \n"
+                    f"`Î± = min({row['Î¼ Permintaan']:.4f}, {row['Î¼ Persediaan']:.4f}) = {row['Î±-Predikat (min)']:.4f}`"
                 )
         st.markdown("**Tabel Lengkap Evaluasi 9 Aturan Fuzzy**")
         st.dataframe(rules_df, hide_index=True, width="stretch")
 
     with tab_defuzz:
         st.write(
-            f"Setiap aturan aktif memotong kurva output **Produksi** setinggi nilai `α-predikat` "
+            f"Setiap aturan aktif memotong kurva output **Produksi** setinggi nilai `Î±-predikat` "
             f"(implikasi `min`), lalu digabungkan menjadi satu daerah fuzzy menggunakan operator `max`. "
             f"Titik pusat daerah gabungan dihitung dengan metode **Centroid** pada semesta "
             f"`[{UNIVERSE_PRODUKSI[0]:g}, {UNIVERSE_PRODUKSI[1]:g}]` menggunakan diskritisasi "
-            f"`Δz = {CENTROID_STEP:g}` ({len(z_points)} titik), menghasilkan nilai crisp **{hasil_crisp:.4f}**."
+            f"`Î”z = {CENTROID_STEP:g}` ({len(z_points)} titik), menghasilkan nilai crisp **{hasil_crisp:.4f}**."
         )
         with st.container(border=True):
             fig_agg = plot_aggregated_output(z_points, aggregated_mf, hasil_crisp)
@@ -317,7 +317,7 @@ def render_prediction_results(permintaan: float, persediaan: float) -> None:
 
 def render_default_charts() -> None:
     """Menampilkan grafik fungsi keanggotaan tanpa penanda nilai."""
-    st.markdown("### 📈 Fungsi Keanggotaan")
+    st.markdown("### ðŸ“ˆ Fungsi Keanggotaan")
     render_membership_charts()
 
 
@@ -325,28 +325,28 @@ def main() -> None:
     """Titik masuk utama aplikasi web Streamlit."""
     st.set_page_config(
         page_title="Sistem Penentuan Jumlah Produksi Roti Berbasis Logika Fuzzy",
-        page_icon="🍞",
+        page_icon="ðŸž",
         layout="wide",
     )
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
     st.markdown(
-        '<div class="hero"><span class="badge">🍞 Fuzzy Inference System · Mamdani</span>'
+        '<div class="hero"><span class="badge">ðŸž Fuzzy Inference System Â· Mamdani</span>'
         "<h1>Sistem Penentuan Jumlah Produksi Roti Berbasis Logika Fuzzy</h1>"
-        "<p>Metode min–max, Defuzzifikasi Centroid Δz = 0.1 — "
+        "<p>Metode minâ€“max, Defuzzifikasi Centroid Î”z = 0.1 â€” "
         "Dika Rizki Ananda (240306023)</p></div>",
         unsafe_allow_html=True,
     )
 
     with st.sidebar:
-        st.markdown("## ℹ️ Informasi Sistem")
+        st.markdown("## â„¹ï¸ Informasi Sistem")
         with st.container(border=True):
             st.markdown(
                 """
                 **Variabel & Semesta**
-                - **Permintaan ($x$):** `98 – 165`
-                - **Persediaan ($y$):** `60 – 90`
-                - **Produksi ($z$):** `190 – 260`
+                - **Permintaan ($x$):** `98 â€“ 165`
+                - **Persediaan ($y$):** `60 â€“ 90`
+                - **Produksi ($z$):** `190 â€“ 260`
                 """
             )
         with st.container(border=True):
@@ -356,7 +356,7 @@ def main() -> None:
                 - Himpunan: `sedikit`, `sedang`, `banyak`
                 - Operator `AND` & Implikasi: `min`
                 - Agregasi: `max`
-                - Defuzzifikasi: `centroid` (`Δz = 0.1`)
+                - Defuzzifikasi: `centroid` (`Î”z = 0.1`)
                 """
             )
         st.caption(
@@ -365,11 +365,11 @@ def main() -> None:
         )
 
     with st.form(key="form_prediksi_roti"):
-        st.markdown("#### 📝 Masukkan Data Produksi")
+        st.markdown("#### ðŸ“ Masukkan Data Produksi")
         col_in1, col_in2 = st.columns(2)
         with col_in1:
             permintaan = st.number_input(
-                "Jumlah Permintaan Roti (98 – 165)",
+                "Jumlah Permintaan Roti (98 â€“ 165)",
                 value=141.0,
                 step=1.0,
                 format="%.2f",
@@ -377,7 +377,7 @@ def main() -> None:
             )
         with col_in2:
             persediaan = st.number_input(
-                "Jumlah Persediaan Roti (60 – 90)",
+                "Jumlah Persediaan Roti (60 â€“ 90)",
                 value=71.0,
                 step=1.0,
                 format="%.2f",
@@ -403,7 +403,7 @@ def main() -> None:
         render_default_charts()
 
     st.markdown(
-        '<div class="footer">© Dika Rizki Ananda · 240306023</div>',
+        '<div class="footer">Â© Dika Rizki Ananda Â· 240306023</div>',
         unsafe_allow_html=True,
     )
 
