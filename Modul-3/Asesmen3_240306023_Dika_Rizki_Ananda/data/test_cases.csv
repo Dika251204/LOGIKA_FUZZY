@@ -1,0 +1,17 @@
+id_kasus,jenis_kasus,tanggal,permintaan,persediaan,produksi_aktual,produksi_matlab_jurnal,sumber,keterangan
+J01,sampel_jurnal,02-06-18,141,71,234,242,Jurnal Sahulata et al. (2020) Tabel 2 & 6 No. 1,Data sampel jurnal dengan nilai aktual
+J02,sampel_jurnal,04-06-18,122,66,214,211,Jurnal Sahulata et al. (2020) Tabel 2 & 6 No. 2,Data sampel jurnal dengan nilai aktual
+J03,sampel_jurnal,30-08-18,126,68,211,216,Jurnal Sahulata et al. (2020) Tabel 2 & 6 No. 74,Data sampel jurnal dengan nilai aktual
+J04,sampel_jurnal,31-08-18,161,61,248,252,Jurnal Sahulata et al. (2020) Tabel 2 & 6 No. 75,Data sampel jurnal dengan nilai aktual
+U01,skenario_uji_sistem,,98,60,,,Skenario uji internal,Batas bawah permintaan dan batas bawah persediaan
+U02,skenario_uji_sistem,,98,90,,,Skenario uji internal,Batas bawah permintaan dan batas atas persediaan
+U03,skenario_uji_sistem,,165,60,,,Skenario uji internal,Batas atas permintaan dan batas bawah persediaan
+U04,skenario_uji_sistem,,165,90,,,Skenario uji internal,Batas atas permintaan dan batas atas persediaan
+U05,skenario_uji_sistem,,110,65,,,Skenario uji internal,Puncak aturan R1 (permintaan sedikit & persediaan sedikit)
+U06,skenario_uji_sistem,,110,79,,,Skenario uji internal,Puncak aturan R2 (permintaan sedikit & persediaan sedang)
+U07,skenario_uji_sistem,,110,89,,,Skenario uji internal,Puncak aturan R3 (permintaan sedikit & persediaan banyak)
+U08,skenario_uji_sistem,,142,65,,,Skenario uji internal,Puncak aturan R4 (permintaan sedang & persediaan sedikit)
+U09,skenario_uji_sistem,,142,79,,,Skenario uji internal,Puncak aturan R5 (permintaan sedang & persediaan sedang)
+U10,skenario_uji_sistem,,142,89,,,Skenario uji internal,Puncak aturan R6 (permintaan sedang & persediaan banyak)
+U11,skenario_uji_sistem,,164,79,,,Skenario uji internal,Puncak aturan R8 (permintaan banyak & persediaan sedang)
+U12,skenario_uji_sistem,,131,74,,,Skenario uji internal,Titik transisi tengah antara himpunan sedikit dan sedang

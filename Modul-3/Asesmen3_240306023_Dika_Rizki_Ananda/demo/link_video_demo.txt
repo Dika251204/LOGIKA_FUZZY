@@ -1,0 +1,9 @@
+# Tautan Video Demo Aplikasi (Praktikum 15)
+
+Nama: Dika Rizki Ananda
+NIM: 240306023
+Proyek: Sistem Penentuan Jumlah Produksi Roti Berbasis Logika Fuzzy
+
+Status: Belum tersedia.
+Tautan video demo akan diisi setelah aplikasi selesai diuji dan video demo direkam (Tahap 8).
+Link Video Demo: [BELUM TERSEDIA - ISI TAUTAN VIDEO DI SINI]

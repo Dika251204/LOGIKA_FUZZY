@@ -1,0 +1,17 @@
+id_kasus,jenis_kasus,tanggal,permintaan,persediaan,produksi_aktual,produksi_matlab_jurnal,prediksi_fuzzy_crisp,prediksi_fuzzy_bulat,aturan_aktif,abs_error_crisp,sq_error_crisp,abs_error_bulat,sumber,keterangan
+J01,sampel_jurnal,02-06-18,141.0,71.0,234.0,242.0,242.2648,242,"R1, R2, R4, R5",8.2648,68.3066,8.0,Jurnal Sahulata et al. (2020) Tabel 2 & 6 No. 1,Data sampel jurnal dengan nilai aktual
+J02,sampel_jurnal,04-06-18,122.0,66.0,214.0,211.0,211.0341,211,"R1, R4",2.9659,8.7965,3.0,Jurnal Sahulata et al. (2020) Tabel 2 & 6 No. 2,Data sampel jurnal dengan nilai aktual
+J03,sampel_jurnal,30-08-18,126.0,68.0,211.0,216.0,216.1614,216,"R1, R4",5.1614,26.6403,5.0,Jurnal Sahulata et al. (2020) Tabel 2 & 6 No. 74,Data sampel jurnal dengan nilai aktual
+J04,sampel_jurnal,31-08-18,161.0,61.0,248.0,252.0,252.1649,252,"R4, R7",4.1649,17.3468,4.0,Jurnal Sahulata et al. (2020) Tabel 2 & 6 No. 75,Data sampel jurnal dengan nilai aktual
+U01,skenario_uji_sistem,-,98.0,60.0,,,208.345,208,R1,,,,Skenario uji internal,Batas bawah permintaan dan batas bawah persediaan
+U02,skenario_uji_sistem,-,98.0,90.0,,,208.345,208,R3,,,,Skenario uji internal,Batas bawah permintaan dan batas atas persediaan
+U03,skenario_uji_sistem,-,165.0,60.0,,,252.3515,252,R7,,,,Skenario uji internal,Batas atas permintaan dan batas bawah persediaan
+U04,skenario_uji_sistem,-,165.0,90.0,,,252.3515,252,R9,,,,Skenario uji internal,Batas atas permintaan dan batas atas persediaan
+U05,skenario_uji_sistem,-,110.0,65.0,,,208.345,208,R1,,,,Skenario uji internal,Puncak aturan R1 (permintaan sedikit & persediaan sedikit)
+U06,skenario_uji_sistem,-,110.0,79.0,,,208.345,208,R2,,,,Skenario uji internal,Puncak aturan R2 (permintaan sedikit & persediaan sedang)
+U07,skenario_uji_sistem,-,110.0,89.0,,,208.345,208,R3,,,,Skenario uji internal,Puncak aturan R3 (permintaan sedikit & persediaan banyak)
+U08,skenario_uji_sistem,-,142.0,65.0,,,252.3515,252,R4,,,,Skenario uji internal,Puncak aturan R4 (permintaan sedang & persediaan sedikit)
+U09,skenario_uji_sistem,-,142.0,79.0,,,236.6667,237,R5,,,,Skenario uji internal,Puncak aturan R5 (permintaan sedang & persediaan sedang)
+U10,skenario_uji_sistem,-,142.0,89.0,,,236.6667,237,R6,,,,Skenario uji internal,Puncak aturan R6 (permintaan sedang & persediaan banyak)
+U11,skenario_uji_sistem,-,164.0,79.0,,,252.3515,252,R8,,,,Skenario uji internal,Puncak aturan R8 (permintaan banyak & persediaan sedang)
+U12,skenario_uji_sistem,-,131.0,74.0,,,225.0,225,"R1, R2, R4, R5",,,,Skenario uji internal,Titik transisi tengah antara himpunan sedikit dan sedang
